@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Progress Digest</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
+  <table role="presentation" style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td align="center" style="padding: 40px 0;">
+        <table role="presentation" style="width: 600px; border-collapse: collapse; background-color: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; border-radius: 10px 10px 0 0;">
+              <h1 style="color: white; margin: 0; font-size: 32px;">📊 Your Week in Review</h1>
+              <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 16px;">MindEase Weekly Digest</p>
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td style="padding: 40px;">
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hi {{userName}},
+              </p>
+              
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Here's a summary of your wellness journey this week:
+              </p>
+
+              <!-- Stats Grid -->
+              <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                <tr>
+                  <td style="width: 50%; padding: 20px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 8px; vertical-align: top;">
+                    <div style="text-align: center;">
+                      <p style="margin: 0; font-size: 36px; font-weight: bold; color: #667eea;">{{stats.journalEntries}}</p>
+                      <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;">Journal Entries</p>
+                    </div>
+                  </td>
+                  <td style="width: 10px;"></td>
+                  <td style="width: 50%; padding: 20px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 8px; vertical-align: top;">
+                    <div style="text-align: center;">
+                      <p style="margin: 0; font-size: 36px; font-weight: bold; color: #667eea;">{{stats.appointments}}</p>
+                      <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;">Appointments</p>
+                    </div>
+                  </td>
+                </tr>
+                <tr><td colspan="3" style="height: 10px;"></td></tr>
+                <tr>
+                  <td style="width: 50%; padding: 20px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 8px; vertical-align: top;">
+                    <div style="text-align: center;">
+                      <p style="margin: 0; font-size: 36px; font-weight: bold; color: #667eea;">{{stats.forumPosts}}</p>
+                      <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;">Forum Posts</p>
+                    </div>
+                  </td>
+                  <td style="width: 10px;"></td>
+                  <td style="width: 50%; padding: 20px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 8px; vertical-align: top;">
+                    <div style="text-align: center;">
+                      <p style="margin: 0; font-size: 36px; font-weight: bold; color: #667eea;">{{stats.chatSessions}}</p>
+                      <p style="margin: 5px 0 0 0; font-size: 14px; color: #666;">Chat Sessions</p>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Insights -->
+              {{#if insights}}
+              <div style="background-color: #d1fae5; border-left: 4px solid #10b981; padding: 20px; border-radius: 4px; margin-bottom: 30px;">
+                <p style="margin: 0 0 10px 0; color: #065f46; font-size: 16px; font-weight: 600;">
+                  ✨ Your Achievements
+                </p>
+                {{#each insights}}
+                <p style="margin: 5px 0; color: #065f46; font-size: 14px; line-height: 1.6;">
+                  • {{this}}
+                </p>
+                {{/each}}
+              </div>
+              {{/if}}
+
+              <!-- Top Emotion -->
+              <div style="text-align: center; padding: 25px; background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); border-radius: 8px; margin-bottom: 30px;">
+                <p style="margin: 0 0 10px 0; color: #92400e; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">
+                  Most Frequent Emotion
+                </p>
+                <p style="margin: 0; color: #92400e; font-size: 32px; font-weight: bold; text-transform: capitalize;">
+                  {{topEmotion}} 
+                  {{#if (eq topEmotion "happy")}}😊
+                  {{else if (eq topEmotion "calm")}}😌
+                  {{else if (eq topEmotion "anxious")}}😰
+                  {{else if (eq topEmotion "sad")}}😔
+                  {{else}}🙂
+                  {{/if}}
+                </p>
+              </div>
+
+              <!-- CTA -->
+              <table role="presentation" style="margin: 0 auto 30px auto;">
+                <tr>
+                  <td style="border-radius: 6px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);">
+                    <a href="{{appUrl}}/profile" 
+                       style="display: inline-block; padding: 14px 40px; color: white; text-decoration: none; font-weight: 600; font-size: 16px;">
+                      View Full Profile
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Motivation -->
+              <div style="border-top: 2px solid #e0e0e0; padding-top: 25px;">
+                <p style="color: #333; font-size: 16px; line-height: 1.8; margin: 0 0 15px 0; text-align: center; font-style: italic;">
+                  "Progress, not perfection. Every step forward is a victory." 🎯
+                </p>
+                <p style="color: #666; font-size: 14px; line-height: 1.6; margin: 0; text-align: center;">
+                  Keep up the great work! We're here to support you every step of the way.
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8f9fa; padding: 30px; text-align: center; border-radius: 0 0 10px 10px; border-top: 1px solid #e0e0e0;">
+              <p style="margin: 0 0 10px 0; color: #666; font-size: 14px;">
+                <a href="{{appUrl}}/settings/notifications" style="color: #667eea; text-decoration: none;">Manage Email Preferences</a>
+              </p>
+              <p style="margin: 0; color: #999; font-size: 12px;">
+                © 2024 MindEase. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

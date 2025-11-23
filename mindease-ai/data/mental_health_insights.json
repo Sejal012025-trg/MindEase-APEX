@@ -1,0 +1,31 @@
+{
+  "common_conditions": [],
+  "workplace_factors": {
+    "No": 490,
+    "Maybe": 477,
+    "Yes": 292
+  },
+  "treatment_responses": {
+    "No": 646,
+    "Don't know": 363,
+    "Yes": 250
+  },
+  "support_resources": [
+    "Employee Assistance Program (EAP)",
+    "National Suicide Prevention Lifeline: 988",
+    "Crisis Text Line: Text HOME to 741741",
+    "Mental Health America: https://mhanational.org",
+    "NAMI (National Alliance on Mental Illness): https://nami.org",
+    "BetterHelp Online Therapy: https://betterhelp.com",
+    "Headspace for meditation and mindfulness"
+  ],
+  "wellness_tips": [
+    "Consider speaking with a mental health professional",
+    "Practice mindfulness and stress management techniques",
+    "Maintain work-life balance",
+    "Build a support network",
+    "Regular exercise and healthy lifestyle",
+    "Open communication about mental health",
+    "Seek workplace accommodations when needed"
+  ]
+}

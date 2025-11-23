@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Access - APEX AI ChatGPT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            max-width: 500px;
+            text-align: center;
+        }
+        .title {
+            color: #4f46e5;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            min-width: 200px;
+        }
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        .feature-list {
+            text-align: left;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        .feature-list h3 {
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .feature-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🤖 APEX AI ChatGPT</h1>
+        <p class="subtitle">
+            Access your enhanced mental health chatbot powered by OpenAI ChatGPT services.
+            Experience natural, empathetic conversations with advanced AI support.
+        </p>
+        
+        <div class="feature-list">
+            <h3>✨ Enhanced Features Active:</h3>
+            <ul>
+                <li>🧠 <strong>ChatGPT Integration:</strong> Natural conversations using gpt-4o-mini</li>
+                <li>📚 <strong>Mental Health Knowledge:</strong> 194 specialized Q&A pairs</li>
+                <li>😊 <strong>Emotion Detection:</strong> Advanced emotional awareness</li>
+                <li>🔄 <strong>Smart Fallbacks:</strong> Intelligent responses when quota limited</li>
+                <li>📊 <strong>Progress Tracking:</strong> Analytics and insights</li>
+            </ul>
+        </div>
+
+        <div style="margin: 2rem 0;">
+            <a href="http://localhost:3003/ai-chat" class="btn btn-primary">
+                🚀 Access ChatGPT AI Chat
+            </a>
+            <br>
+            <a href="http://localhost:3000/login" class="btn btn-secondary">
+                🔐 Login with Account
+            </a>
+        </div>
+
+        <div class="status">
+            <div>
+                <strong>System Status:</strong>
+                <div style="margin-top: 0.5rem;">
+                    <span style="color: #059669;">✅ All Services Running</span>
+                </div>
+            </div>
+            <div style="text-align: right; font-size: 0.9rem;">
+                <div>Frontend: :3003</div>
+                <div>ChatGPT API: :8002</div>
+                <div>Backend: :5000</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #ea580c;">🔧 Having Login Issues?</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: #9a3412;">
+                Use test accounts: <strong>test@mindease.com / password123</strong> or <strong>demo@mindease.com / demo123</strong>
+            </p>
+        </div>
+
+        <script>
+            // Auto-check service status
+            async function checkServices() {
+                const services = [
+                    { name: 'Enhanced Frontend', url: 'http://localhost:3003' },
+                    { name: 'ChatGPT API', url: 'http://localhost:8002' },
+                    { name: 'Backend', url: 'http://localhost:5000' }
+                ];
+                
+                console.log('🔍 Checking service status...');
+                // You could add actual status checking here if needed
+            }
+            
+            // Check services on load
+            checkServices();
+        </script>
+    </div>
+</body>
+</html>

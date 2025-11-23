@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Wellness Tip</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
+  <table role="presentation" style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td align="center" style="padding: 40px 0;">
+        <table role="presentation" style="width: 600px; border-collapse: collapse; background-color: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; border-radius: 10px 10px 0 0;">
+              <h1 style="color: white; margin: 0; font-size: 32px;">🌅 Good Morning!</h1>
+              <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 16px;">Your Daily Wellness Tip from MindEase</p>
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td style="padding: 40px;">
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hi {{userName}},
+              </p>
+              
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                Here's your personalized wellness tip for today:
+              </p>
+
+              <!-- Tip Card -->
+              <div style="background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 12px; padding: 30px; margin-bottom: 30px; border: 2px solid #667eea30;">
+                <h2 style="color: #667eea; margin: 0 0 15px 0; font-size: 24px;">
+                  {{tipTitle}}
+                </h2>
+                <p style="color: #333; font-size: 16px; line-height: 1.8; margin: 0;">
+                  {{tipContent}}
+                </p>
+              </div>
+
+              <!-- CTA Button -->
+              <table role="presentation" style="margin: 0 auto 30px auto;">
+                <tr>
+                  <td style="border-radius: 6px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 6px rgba(102, 126, 234, 0.3);">
+                    <a href="{{actionUrl}}" 
+                       style="display: inline-block; padding: 14px 40px; color: white; text-decoration: none; font-weight: 600; font-size: 16px;">
+                      {{actionText}}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Quick Links -->
+              <div style="background-color: #f8f9fa; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+                <p style="margin: 0 0 15px 0; color: #333; font-size: 14px; font-weight: 600;">
+                  Quick Access:
+                </p>
+                <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                  <tr>
+                    <td style="padding: 8px 0;">
+                      <a href="{{appUrl}}/chat" style="color: #667eea; text-decoration: none; font-size: 14px;">💬 AI Chat</a>
+                    </td>
+                    <td style="padding: 8px 0;">
+                      <a href="{{appUrl}}/journal" style="color: #667eea; text-decoration: none; font-size: 14px;">📝 Journal</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px 0;">
+                      <a href="{{appUrl}}/wellness/breathing" style="color: #667eea; text-decoration: none; font-size: 14px;">🧘 Breathing</a>
+                    </td>
+                    <td style="padding: 8px 0;">
+                      <a href="{{appUrl}}/forum" style="color: #667eea; text-decoration: none; font-size: 14px;">👥 Forum</a>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <p style="color: #666; font-size: 14px; line-height: 1.6; margin: 0; text-align: center; font-style: italic;">
+                "Small steps every day lead to big changes over time." 🌱
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8f9fa; padding: 30px; text-align: center; border-radius: 0 0 10px 10px; border-top: 1px solid #e0e0e0;">
+              <p style="margin: 0 0 10px 0; color: #666; font-size: 14px;">
+                <a href="{{appUrl}}/settings/notifications" style="color: #667eea; text-decoration: none;">Manage Email Preferences</a>
+              </p>
+              <p style="margin: 0; color: #999; font-size: 12px;">
+                © 2024 MindEase. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

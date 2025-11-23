@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Reminder</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
+  <table role="presentation" style="width: 100%; border-collapse: collapse;">
+    <tr>
+      <td align="center" style="padding: 40px 0;">
+        <table role="presentation" style="width: 600px; border-collapse: collapse; background-color: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          
+          <!-- Header -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; text-align: center; border-radius: 10px 10px 0 0;">
+              <h1 style="color: white; margin: 0; font-size: 32px;">MindEase</h1>
+              <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0; font-size: 14px;">Mental Health Support Platform</p>
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td style="padding: 40px;">
+              <h2 style="color: #667eea; margin: 0 0 20px 0; font-size: 24px;">
+                {{#if (eq hoursUntil 1)}}
+                  Your appointment is starting soon! ⏰
+                {{else}}
+                  Appointment Reminder 📅
+                {{/if}}
+              </h2>
+              
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                Hi {{userName}},
+              </p>
+              
+              <p style="color: #333; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
+                This is a friendly reminder that your counselling appointment is scheduled 
+                {{#if (eq hoursUntil 1)}}
+                  <strong>in 1 hour</strong>
+                {{else}}
+                  <strong>in {{hoursUntil}} hours</strong>
+                {{/if}}.
+              </p>
+
+              <!-- Appointment Details Card -->
+              <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f8f9fa; border-radius: 8px; margin-bottom: 30px;">
+                <tr>
+                  <td style="padding: 25px;">
+                    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td style="padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                          <p style="margin: 0; color: #666; font-size: 14px;">Counsellor</p>
+                          <p style="margin: 5px 0 0 0; color: #333; font-size: 16px; font-weight: 600;">{{counsellorName}}</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 10px 0; border-bottom: 1px solid #e0e0e0;">
+                          <p style="margin: 0; color: #666; font-size: 14px;">Date</p>
+                          <p style="margin: 5px 0 0 0; color: #333; font-size: 16px; font-weight: 600;">{{appointmentDate}}</p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 10px 0;">
+                          <p style="margin: 0; color: #666; font-size: 14px;">Time</p>
+                          <p style="margin: 5px 0 0 0; color: #333; font-size: 16px; font-weight: 600;">{{appointmentTime}}</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Tips Box -->
+              <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 4px; margin-bottom: 30px;">
+                <p style="margin: 0; color: #856404; font-size: 14px; line-height: 1.6;">
+                  <strong>💡 Quick Tips:</strong><br>
+                  • Find a quiet, comfortable space<br>
+                  • Have a glass of water nearby<br>
+                  • Prepare any questions you'd like to discuss<br>
+                  • Take a few deep breaths before starting
+                </p>
+              </div>
+
+              <!-- CTA Button -->
+              <table role="presentation" style="margin: 0 auto;">
+                <tr>
+                  <td style="border-radius: 6px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <a href="{{appUrl}}/appointments/{{appointmentId}}" 
+                       style="display: inline-block; padding: 14px 40px; color: white; text-decoration: none; font-weight: 600; font-size: 16px;">
+                      View Appointment Details
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="color: #666; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0; text-align: center;">
+                If you need to reschedule or cancel, please do so at least 24 hours in advance.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8f9fa; padding: 30px; text-align: center; border-radius: 0 0 10px 10px; border-top: 1px solid #e0e0e0;">
+              <p style="margin: 0 0 10px 0; color: #666; font-size: 14px;">
+                Need help? <a href="{{appUrl}}/support" style="color: #667eea; text-decoration: none;">Contact Support</a>
+              </p>
+              <p style="margin: 0; color: #999; font-size: 12px;">
+                © 2024 MindEase. All rights reserved.
+              </p>
+              <p style="margin: 10px 0 0 0; color: #999; font-size: 12px;">
+                You're receiving this because you have an upcoming appointment.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Mental Health Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .user-message {
+            justify-content: flex-end;
+        }
+        
+        .bot-message {
+            justify-content: flex-start;
+        }
+        
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .user-bubble {
+            background: #007bff;
+            color: white;
+        }
+        
+        .bot-bubble {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .emotion-indicator {
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            background: rgba(0,123,255,0.1);
+            color: #007bff;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .input-field {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .input-field:focus {
+            border-color: #007bff;
+        }
+        
+        .send-button {
+            margin-left: 10px;
+            padding: 12px 24px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .send-button:hover {
+            background: #0056b3;
+        }
+        
+        .send-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+            color: #666;
+        }
+        
+        .status-bar {
+            background: #f8f9fa;
+            padding: 8px 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .crisis-warning {
+            background: #dc3545;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .stress-indicator {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .stress-low { background: #28a745; color: white; }
+        .stress-medium { background: #ffc107; color: #333; }
+        .stress-high { background: #dc3545; color: white; }
+        .stress-crisis { background: #6f42c1; color: white; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            🤖 APEX Mental Health Chatbot
+            <div style="font-size: 14px; font-weight: normal; margin-top: 5px;">
+                Integrated AI Support • Rule-based + Retrieval + Emotion Detection
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-bubble bot-bubble">
+                    👋 Hello! I'm APEX, your mental health support assistant. I'm here to listen and provide guidance. How are you feeling today?
+                    <div class="emotion-indicator">
+                        💡 I can detect emotions and assess stress levels to provide personalized support
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            🤖 APEX is thinking...
+        </div>
+        
+        <div class="status-bar">
+            <span>Status: <span id="connectionStatus">Connected</span></span>
+            <span>Stress Level: <span id="stressLevel" class="stress-indicator stress-low">Low</span></span>
+            <span>Conversations: <span id="conversationCount">0</span></span>
+        </div>
+        
+        <div class="chat-input">
+            <input 
+                type="text" 
+                class="input-field" 
+                id="messageInput" 
+                placeholder="Share what's on your mind... I'm here to help."
+                maxlength="500"
+            >
+            <button class="send-button" id="sendButton" onclick="sendMessage()">
+                Send
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let conversationCount = 0;
+        let currentStressLevel = 'low';
+        
+        // Add enter key support
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        async function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message to chat
+            addMessage(message, 'user');
+            
+            // Clear input and disable button
+            messageInput.value = '';
+            document.getElementById('sendButton').disabled = true;
+            document.getElementById('loading').style.display = 'block';
+            
+            try {
+                // Send to APEX chatbot API
+                const response = await fetch('http://localhost:8002/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Add bot response
+                    addMessage(data.data.response, 'bot', data.data);
+                    
+                    // Update status
+                    updateStatus(data.data);
+                    
+                    // Show crisis warning if needed
+                    if (data.data.response_type === 'crisis') {
+                        showCrisisWarning();
+                    }
+                } else {
+                    addMessage('I apologize, but I encountered an error. Please try again.', 'bot');
+                }
+                
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage(`I'm sorry, I'm having trouble connecting right now. Please make sure the APEX server is running on port 8002. Error: ${error.message}`, 'bot');
+                document.getElementById('connectionStatus').textContent = 'Disconnected';
+            }
+            
+            // Re-enable button and hide loading
+            document.getElementById('sendButton').disabled = false;
+            document.getElementById('loading').style.display = 'none';
+            messageInput.focus();
+        }
+        
+        function addMessage(text, sender, data = null) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = `message-bubble ${sender}-bubble`;
+            bubbleDiv.innerHTML = text.replace(/\n/g, '<br>');
+            
+            // Add emotion and analysis info for bot messages
+            if (sender === 'bot' && data) {
+                const analysisDiv = document.createElement('div');
+                analysisDiv.className = 'emotion-indicator';
+                
+                let analysisText = '';
+                
+                // Add emotion info
+                if (data.emotion_scores) {
+                    const dominantEmotion = Object.keys(data.emotion_scores).reduce((a, b) => 
+                        data.emotion_scores[a] > data.emotion_scores[b] ? a : b
+                    );
+                    const emotionScore = data.emotion_scores[dominantEmotion];
+                    
+                    if (emotionScore > 0.3) {
+                        const emotionEmojis = {
+                            'joy': '😊',
+                            'sadness': '😢', 
+                            'anger': '😠',
+                            'fear': '😰',
+                            'surprise': '😲',
+                            'disgust': '🤢',
+                            'crisis': '🚨'
+                        };
+                        analysisText += `${emotionEmojis[dominantEmotion] || '🤖'} Detected: ${dominantEmotion} `;
+                    }
+                }
+                
+                // Add confidence and type info
+                analysisText += `• Confidence: ${Math.round(data.confidence * 100)}% • Type: ${data.response_type}`;
+                
+                analysisDiv.innerHTML = analysisText;
+                bubbleDiv.appendChild(analysisDiv);
+            }
+            
+            messageDiv.appendChild(bubbleDiv);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            conversationCount++;
+        }
+        
+        function updateStatus(data) {
+            // Update stress level
+            if (data.stress_level) {
+                currentStressLevel = data.stress_level;
+                const stressElement = document.getElementById('stressLevel');
+                stressElement.textContent = data.stress_level.charAt(0).toUpperCase() + data.stress_level.slice(1);
+                stressElement.className = `stress-indicator stress-${data.stress_level}`;
+            }
+            
+            // Update conversation count
+            document.getElementById('conversationCount').textContent = conversationCount;
+            
+            // Update connection status
+            document.getElementById('connectionStatus').textContent = 'Connected';
+        }
+        
+        function showCrisisWarning() {
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'crisis-warning';
+            warningDiv.innerHTML = '🚨 CRISIS DETECTED: Please reach out for immediate help if you are in danger.';
+            
+            const container = document.querySelector('.chat-container');
+            container.insertBefore(warningDiv, container.firstChild.nextSibling);
+            
+            // Remove warning after 10 seconds
+            setTimeout(() => {
+                warningDiv.remove();
+            }, 10000);
+        }
+        
+        // Check server status on load
+        async function checkServerStatus() {
+            try {
+                const response = await fetch('http://localhost:8002/health');
+                if (response.ok) {
+                    document.getElementById('connectionStatus').textContent = 'Connected';
+                } else {
+                    document.getElementById('connectionStatus').textContent = 'Server Error';
+                }
+            } catch (error) {
+                document.getElementById('connectionStatus').textContent = 'Disconnected';
+                addMessage('⚠️ Unable to connect to APEX server. Please make sure it\'s running on port 8002.', 'bot');
+            }
+        }
+        
+        // Initialize
+        window.onload = function() {
+            checkServerStatus();
+            document.getElementById('messageInput').focus();
+        };
+    </script>
+</body>
+</html>

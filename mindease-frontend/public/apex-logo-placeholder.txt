@@ -1,0 +1,11 @@
+# APEX Logo Placeholder
+
+This file serves as a placeholder for the APEX logo image.
+Please place your actual apex-logo.jpg or apex-logo.png file in the /public directory.
+
+The expected file should be:
+- Format: JPG, PNG, or SVG
+- Recommended size: 200x80 pixels (or similar aspect ratio)
+- File name: apex-logo.jpg, apex-logo.png, or apex-logo.svg
+
+Once you add the actual logo file, the header will automatically display it.

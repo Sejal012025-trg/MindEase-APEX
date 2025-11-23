@@ -1,0 +1,25 @@
+# APEX Enhanced Chatbot Requirements
+# Core Framework
+flask==2.3.3
+flask-cors==4.0.0
+
+# Environment Management
+python-dotenv==1.0.0
+
+# AI/ML Libraries
+torch==2.1.0
+transformers==4.35.0
+huggingface-hub==0.17.0
+
+# LangChain Integration  
+langchain==0.0.335
+openai==0.28.0
+
+# Utilities
+numpy==1.24.3
+requests==2.31.0
+python-dateutil==2.8.2
+
+# Optional but recommended
+accelerate==0.24.0
+sentencepiece==0.1.99

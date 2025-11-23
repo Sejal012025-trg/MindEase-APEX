@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.env.production
+.git
+.gitignore
+README.md
+.vscode
+.DS_Store
+*.log
+coverage
+.nyc_output
+test-results
+*.test.js
+create-admin.js
+test-phase2.js

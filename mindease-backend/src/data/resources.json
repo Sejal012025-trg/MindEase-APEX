@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Understanding Anxiety: A Student's Guide",
+    "description": "Learn about anxiety, its causes, and practical coping strategies tailored for students facing academic pressure.",
+    "content": "Anxiety is a natural response to stress, but when it becomes overwhelming, it can affect your daily life and academic performance...",
+    "link": "https://www.mentalhealth.org/anxiety-guide",
+    "category": "article",
+    "emotionTag": ["anxiety", "fear", "nervousness"],
+    "imageUrl": "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f",
+    "readTime": 8
+  },
+  {
+    "title": "5-Minute Breathing Exercise for Stress Relief",
+    "description": "A quick and effective breathing technique to calm your mind and reduce stress during busy study sessions.",
+    "content": "Step 1: Find a quiet space. Step 2: Sit comfortably with your back straight...",
+    "link": "",
+    "category": "breathing",
+    "emotionTag": ["anxiety", "stress", "nervousness"],
+    "imageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773",
+    "readTime": 5
+  },
+  {
+    "title": "Dealing with Academic Pressure",
+    "description": "Strategies to manage academic stress, set realistic goals, and maintain balance between studies and self-care.",
+    "content": "Academic pressure is common among students, especially during exam season...",
+    "link": "https://www.studentwellbeing.org/academic-pressure",
+    "category": "article",
+    "emotionTag": ["anxiety", "stress", "disappointment"],
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8",
+    "readTime": 10
+  },
+  {
+    "title": "Mindfulness Meditation for Beginners",
+    "description": "Start your mindfulness journey with this simple 10-minute meditation practice designed for students.",
+    "content": "Mindfulness helps you stay present and reduces anxiety. Begin by focusing on your breath...",
+    "link": "",
+    "category": "meditation",
+    "emotionTag": ["anxiety", "sadness", "neutral"],
+    "imageUrl": "https://images.unsplash.com/photo-1508672019048-805c876b67e2",
+    "readTime": 10
+  },
+  {
+    "title": "Overcoming Procrastination",
+    "description": "Practical tips to beat procrastination and boost productivity without overwhelming yourself.",
+    "content": "Procrastination often stems from anxiety or perfectionism. Here's how to overcome it...",
+    "link": "https://www.productivitytips.org/procrastination",
+    "category": "article",
+    "emotionTag": ["anxiety", "disappointment", "neutral"],
+    "imageUrl": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b",
+    "readTime": 7
+  },
+  {
+    "title": "Building Resilience During Tough Times",
+    "description": "Develop emotional resilience to bounce back from setbacks and challenges in your academic journey.",
+    "content": "Resilience is the ability to adapt and recover from difficulties...",
+    "link": "https://www.resilience.org/student-guide",
+    "category": "article",
+    "emotionTag": ["sadness", "disappointment", "fear"],
+    "imageUrl": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
+    "readTime": 12
+  },
+  {
+    "title": "Progressive Muscle Relaxation",
+    "description": "A body-scan exercise that helps release physical tension and calm your nervous system.",
+    "content": "This technique involves tensing and relaxing different muscle groups...",
+    "link": "",
+    "category": "exercise",
+    "emotionTag": ["anxiety", "anger", "stress"],
+    "imageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b",
+    "readTime": 15
+  },
+  {
+    "title": "Healthy Sleep Habits for Students",
+    "description": "Improve your sleep quality with these evidence-based tips for better rest and mental clarity.",
+    "content": "Sleep is crucial for mental health and academic performance. Create a consistent bedtime routine...",
+    "link": "https://www.sleepfoundation.org/student-sleep",
+    "category": "tip",
+    "emotionTag": ["anxiety", "sadness", "neutral"],
+    "imageUrl": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55",
+    "readTime": 6
+  },
+  {
+    "title": "Gratitude Journaling Practice",
+    "description": "Cultivate positivity and improve mental wellbeing through daily gratitude journaling.",
+    "content": "Writing down things you're grateful for can shift your mindset and boost mood...",
+    "link": "",
+    "category": "exercise",
+    "emotionTag": ["sadness", "neutral", "optimism", "gratitude"],
+    "imageUrl": "https://images.unsplash.com/photo-1517842645767-c639042777db",
+    "readTime": 5
+  },
+  {
+    "title": "Managing Social Anxiety in College",
+    "description": "Tips for navigating social situations and building meaningful connections despite anxiety.",
+    "content": "Social anxiety can make college life challenging, but you're not alone...",
+    "link": "https://www.socialanxiety.org/college-guide",
+    "category": "article",
+    "emotionTag": ["anxiety", "fear", "nervousness"],
+    "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1",
+    "readTime": 9
+  },
+  {
+    "title": "Quick Grounding Techniques (5-4-3-2-1)",
+    "description": "Use your five senses to ground yourself during moments of panic or overwhelm.",
+    "content": "The 5-4-3-2-1 technique helps you reconnect with the present moment: Name 5 things you see...",
+    "link": "",
+    "category": "exercise",
+    "emotionTag": ["anxiety", "fear", "panic"],
+    "imageUrl": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88",
+    "readTime": 3
+  },
+  {
+    "title": "Understanding Depression in Students",
+    "description": "Recognize signs of depression and learn about available support resources.",
+    "content": "Depression affects many students and is more than just feeling sad...",
+    "link": "https://www.mentalhealthstudents.org/depression",
+    "category": "article",
+    "emotionTag": ["sadness", "disappointment", "neutral"],
+    "imageUrl": "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99",
+    "readTime": 11
+  },
+  {
+    "title": "Positive Affirmations for Confidence",
+    "description": "Daily affirmations to boost self-esteem and maintain a positive mindset.",
+    "content": "Affirmations can rewire negative thought patterns. Repeat these each morning...",
+    "link": "",
+    "category": "tip",
+    "emotionTag": ["sadness", "disappointment", "optimism"],
+    "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+    "readTime": 4
+  },
+  {
+    "title": "Time Management Without Burnout",
+    "description": "Balance your schedule effectively while prioritizing mental health and self-care.",
+    "content": "Effective time management isn't about doing more—it's about doing what matters...",
+    "link": "https://www.timemanagement.org/wellness",
+    "category": "article",
+    "emotionTag": ["anxiety", "stress", "neutral"],
+    "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173",
+    "readTime": 8
+  },
+  {
+    "title": "Guided Body Scan Meditation",
+    "description": "A relaxing meditation to release tension and increase body awareness.",
+    "content": "Find a comfortable position and close your eyes. Begin by focusing on your toes...",
+    "link": "",
+    "category": "meditation",
+    "emotionTag": ["anxiety", "stress", "sadness"],
+    "imageUrl": "https://images.unsplash.com/photo-1506126613408-eca07ce68773",
+    "readTime": 12
+  },
+  {
+    "title": "When to Seek Professional Help",
+    "description": "Understand when it's time to reach out to a mental health professional.",
+    "content": "Seeking help is a sign of strength. Consider professional support if you experience...",
+    "link": "https://www.therapymatters.org/when-to-seek-help",
+    "category": "article",
+    "emotionTag": ["sadness", "anxiety", "fear"],
+    "imageUrl": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e",
+    "readTime": 7
+  },
+  {
+    "title": "Box Breathing Technique",
+    "description": "A powerful breathing method used by athletes and military to stay calm under pressure.",
+    "content": "Breathe in for 4 counts, hold for 4, exhale for 4, hold for 4. Repeat...",
+    "link": "",
+    "category": "breathing",
+    "emotionTag": ["anxiety", "stress", "anger"],
+    "imageUrl": "https://images.unsplash.com/photo-1545205597-3d9d02c29597",
+    "readTime": 4
+  },
+  {
+    "title": "Creating a Self-Care Routine",
+    "description": "Build sustainable self-care habits that fit your lifestyle and support mental wellness.",
+    "content": "Self-care isn't selfish—it's essential. Start small with these daily practices...",
+    "link": "https://www.selfcare.org/students",
+    "category": "tip",
+    "emotionTag": ["neutral", "optimism", "joy"],
+    "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528",
+    "readTime": 10
+  },
+  {
+    "title": "Dealing with Exam Stress",
+    "description": "Evidence-based strategies to manage pre-exam anxiety and perform your best.",
+    "content": "Exam stress is normal, but these techniques can help you stay calm and focused...",
+    "link": "https://www.examstress.org/coping-strategies",
+    "category": "article",
+    "emotionTag": ["anxiety", "fear", "nervousness"],
+    "imageUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173",
+    "readTime": 9
+  },
+  {
+    "title": "Loving-Kindness Meditation",
+    "description": "Cultivate compassion for yourself and others with this heart-centered meditation practice.",
+    "content": "Begin by directing kind thoughts toward yourself: 'May I be happy, may I be healthy...'",
+    "link": "",
+    "category": "meditation",
+    "emotionTag": ["sadness", "love", "gratitude"],
+    "imageUrl": "https://images.unsplash.com/photo-1528319725582-ddc096101511",
+    "readTime": 10
+  }
+]

@@ -1,0 +1,18 @@
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+transformers>=4.30.0
+torch>=2.0.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+langchain>=0.1.0
+langchain-openai>=0.0.2
+langchain-community>=0.0.10
+openai>=1.0.0
+python-dotenv>=1.0.0
+chromadb>=0.4.0
+tiktoken>=0.5.0
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+pandas>=2.0.0
+# Advanced Transformer models for emotion detection and empathetic responses
+tensorflow>=2.13.0
